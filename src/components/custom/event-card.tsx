@@ -60,10 +60,15 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
     window.open(url, '_blank')
   }
 
-  const teamCapDisplay = tournament.teamCap && tournament.teamCap.trim() !== ''
-  && tournament.teamCap !== 'N/A' && tournament.teamCap !== 'TBA'
-    ? tournament.teamCap + " Teams"
-    : 'Teams TBA'
+  // Blank or placeholder formats ("N/A", "None", "TBD", "-", ...) show as Format TBA
+  const rawFormat = (tournament.format || '').trim()
+  const isPlaceholderFormat = /^(n\/?a|none|tb[acd]|unknown|-+|\?+)?$/i.test(rawFormat)
+  const formatDisplay = isPlaceholderFormat ? 'Format TBA' : rawFormat
+
+  // Strip any "Teams" suffix already in the sheet value so "120 Teams" doesn't become "120 Teams Teams"
+  const rawTeamCap = (tournament.teamCap || '').trim().replace(/\s*teams?$/i, '').trim()
+  // Anything without a number ("None", "No cap", "N/A", "TBD", blank...) shows as Teams TBA
+  const teamCapDisplay = /\d/.test(rawTeamCap) ? `${rawTeamCap} Teams` : 'Teams TBA'
 
   const hasCategory = !!tournament.category
 
@@ -126,8 +131,8 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
           <div>
             <h3 className="font-semibold text-lg leading-tight text-balance">{tournament.competitionName}</h3>
             <div className="flex gap-1.5 flex-wrap items-center mt-2">
-              <Badge variant="secondary" className={cn("text-xs", getFormatChipStyle(tournament.format))}>
-                {tournament.format}
+              <Badge variant="secondary" className={cn("text-xs", getFormatChipStyle(formatDisplay))}>
+                {formatDisplay}
               </Badge>
               <Badge variant="secondary" className={cn("text-xs", getTeamCapChipStyle(teamCapDisplay))}>
                 {teamCapDisplay}
