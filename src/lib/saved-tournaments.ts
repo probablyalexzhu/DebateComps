@@ -1,7 +1,7 @@
-const STORAGE_KEY = 'debatecomps_saved_tournaments';
+const STORAGE_KEY = "debatecomps_saved_tournaments";
 
 export function getSavedTournaments(): Set<string> {
-  if (typeof window === 'undefined') return new Set();
+  if (typeof window === "undefined") return new Set();
 
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -28,8 +28,8 @@ export function toggleSavedTournament(tournamentId: string): boolean {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved]));
 
   // Dispatch custom event for UI updates
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('savedTournamentsChanged'));
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("savedTournamentsChanged"));
   }
 
   return saved.has(tournamentId);

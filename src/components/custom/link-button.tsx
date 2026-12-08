@@ -1,17 +1,21 @@
-'use client'
+"use client";
 
-import { ArrowUpRight, ChevronDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import type { LinkEntry } from "@/lib/sheets"
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import type { LinkEntry } from "@/lib/sheets";
 
 interface LinkButtonProps {
-  links: LinkEntry[]
-  fallbackUrl: string
-  label: string
-  tbaLabel: string
-  variant: "default" | "outline"
-  popoverTitle: string
+  links: LinkEntry[];
+  fallbackUrl: string;
+  label: string;
+  tbaLabel: string;
+  variant: "default" | "outline";
+  popoverTitle: string;
 }
 
 export function LinkButton({
@@ -22,9 +26,12 @@ export function LinkButton({
   variant,
   popoverTitle,
 }: LinkButtonProps) {
-  const cleanLinks = links.filter(l => l.url && l.url.trim() !== "" && l.url !== "TBA")
-  const hasLinks = cleanLinks.length > 0
-  const hasFallback = fallbackUrl && fallbackUrl !== "TBA" && fallbackUrl.trim() !== ""
+  const cleanLinks = links.filter(
+    (l) => l.url && l.url.trim() !== "" && l.url !== "TBA",
+  );
+  const hasLinks = cleanLinks.length > 0;
+  const hasFallback =
+    fallbackUrl && fallbackUrl !== "TBA" && fallbackUrl.trim() !== "";
 
   if (!hasLinks && !hasFallback) {
     return (
@@ -36,18 +43,18 @@ export function LinkButton({
       >
         {tbaLabel}
       </Button>
-    )
+    );
   }
 
   if (cleanLinks.length <= 1) {
-    const href = cleanLinks[0]?.url ?? fallbackUrl
+    const href = cleanLinks[0]?.url ?? fallbackUrl;
     return (
       <Button asChild variant={variant} size="sm" className="flex-1">
         <a href={href} target="_blank" rel="noopener noreferrer">
           {label}
         </a>
       </Button>
-    )
+    );
   }
 
   return (
@@ -77,13 +84,13 @@ export function LinkButton({
         </div>
       </PopoverContent>
     </Popover>
-  )
+  );
 }
 
 function LinkRow({ entry }: { entry: LinkEntry }) {
-  const display = displayUrl(entry.url)
-  const labelText = entry.label?.trim() || display
-  const subtext = entry.label?.trim() ? display : null
+  const display = displayUrl(entry.url);
+  const labelText = entry.label?.trim() || display;
+  const subtext = entry.label?.trim() ? display : null;
 
   return (
     <a
@@ -107,17 +114,17 @@ function LinkRow({ entry }: { entry: LinkEntry }) {
         aria-hidden
       />
     </a>
-  )
+  );
 }
 
 function displayUrl(url: string): string {
   try {
-    const u = new URL(url.startsWith("http") ? url : `https://${url}`)
-    const host = u.hostname.replace(/^www\./, "")
-    const path = (u.pathname + (u.search || "")).replace(/^\/+/, "")
-    const trimmedPath = path.length > 24 ? `${path.slice(0, 22)}…` : path
-    return trimmedPath ? `${host}/${trimmedPath}` : host
+    const u = new URL(url.startsWith("http") ? url : `https://${url}`);
+    const host = u.hostname.replace(/^www\./, "");
+    const path = (u.pathname + (u.search || "")).replace(/^\/+/, "");
+    const trimmedPath = path.length > 24 ? `${path.slice(0, 22)}…` : path;
+    return trimmedPath ? `${host}/${trimmedPath}` : host;
   } catch {
-    return url
+    return url;
   }
 }

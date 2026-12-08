@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Montserrat, Karla } from "next/font/google";
+import { Karla, Montserrat } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/custom/footer";
 import { SiteHeader } from "@/components/custom/site-header";
-import { ThemeProvider } from "@/lib/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Analytics } from "@vercel/analytics/next"
+import { ThemeProvider } from "@/lib/theme-provider";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -18,7 +18,8 @@ const karla = Karla({
 });
 
 const title = "DebateComps — The world's debate calendar";
-const description = "Where debaters, adjudicators, and organizers come together to find the best competitions.";
+const description =
+  "Where debaters, adjudicators, and organizers come together to find the best competitions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://debatecomps.com"),
@@ -59,20 +60,18 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${montserrat.variable} ${karla.variable} antialiased`}
-      >
+      <body className={`${montserrat.variable} ${karla.variable} antialiased`}>
         <ThemeProvider>
-        <TooltipProvider>
-          <div className="min-h-screen flex flex-col">
-            <SiteHeader />
-            <main className="flex-1">
-              {children}
-              <Analytics />
-            </main>
-            <Footer />
-          </div>
-        </TooltipProvider>
+          <TooltipProvider>
+            <div className="min-h-screen flex flex-col">
+              <SiteHeader />
+              <main className="flex-1">
+                {children}
+                <Analytics />
+              </main>
+              <Footer />
+            </div>
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -1,50 +1,57 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
-import { Slider } from "@/components/ui/slider"
-import { Search, SlidersHorizontal, X } from "lucide-react"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { cn } from "@/lib/utils"
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { cn } from "@/lib/utils";
 
-export type TimezoneProximity = 'any' | 'same' | 'close' | 'far'
+export type TimezoneProximity = "any" | "same" | "close" | "far";
 
 export interface FilterState {
-  searchText: string
-  isOnline: boolean | null
-  format: string | null
-  teamCapMin: number
-  teamCapMax: number
-  oneDayOnly: boolean
-  category: string | null
-  timezoneProximity: TimezoneProximity
+  searchText: string;
+  isOnline: boolean | null;
+  format: string | null;
+  teamCapMin: number;
+  teamCapMax: number;
+  oneDayOnly: boolean;
+  category: string | null;
+  timezoneProximity: TimezoneProximity;
 }
 
 interface SearchFilterBarProps {
-  filters: FilterState
-  onFiltersChange: (filters: FilterState) => void
+  filters: FilterState;
+  onFiltersChange: (filters: FilterState) => void;
 }
 
-export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarProps) {
-  const [isOpen, setIsOpen] = useState(false)
+export function SearchFilterBar({
+  filters,
+  onFiltersChange,
+}: SearchFilterBarProps) {
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleSearchChange = (value: string) => {
-    onFiltersChange({ ...filters, searchText: value })
-  }
+    onFiltersChange({ ...filters, searchText: value });
+  };
 
   const handleTeamCapChange = (values: number[]) => {
     onFiltersChange({
       ...filters,
       teamCapMin: values[0],
       teamCapMax: values[1],
-    })
-  }
+    });
+  };
 
   const handleOneDayChange = (checked: boolean) => {
-    onFiltersChange({ ...filters, oneDayOnly: checked })
-  }
+    onFiltersChange({ ...filters, oneDayOnly: checked });
+  };
 
   const handleClearFilters = () => {
     onFiltersChange({
@@ -55,10 +62,10 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
       teamCapMax: 400,
       oneDayOnly: false,
       category: null,
-      timezoneProximity: 'any',
-    })
-    setIsOpen(false)
-  }
+      timezoneProximity: "any",
+    });
+    setIsOpen(false);
+  };
 
   const activeFilterCount = [
     filters.isOnline !== null,
@@ -66,30 +73,32 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
     filters.teamCapMin !== 0 || filters.teamCapMax !== 400,
     filters.oneDayOnly,
     filters.category !== null,
-    filters.timezoneProximity !== 'any',
-  ].filter(Boolean).length
+    filters.timezoneProximity !== "any",
+  ].filter(Boolean).length;
 
-  const chipBase = "h-8 px-3 text-sm rounded-sm border transition-colors cursor-pointer"
-  const chipActive = "bg-foreground text-background border-foreground"
-  const chipInactive = "bg-transparent text-muted-foreground border-border hover:bg-muted hover:text-foreground hover:border-foreground/40"
+  const chipBase =
+    "h-8 px-3 text-sm rounded-sm border transition-colors cursor-pointer";
+  const chipActive = "bg-foreground text-background border-foreground";
+  const chipInactive =
+    "bg-transparent text-muted-foreground border-border hover:bg-muted hover:text-foreground hover:border-foreground/40";
 
   const categoryOptions = [
     { value: "large", label: "Large Comp" },
     { value: "premier", label: "Premier Regional" },
     { value: "wudc", label: "WUDC" },
     { value: "rr", label: "Round Robin" },
-  ]
+  ];
 
   const formatOptions = [
     { value: "BP", label: "BP" },
     { value: "AP", label: "AP" },
     { value: "OTHER", label: "Other" },
-  ]
+  ];
 
   const eventTypeOptions = [
     { value: "online", label: "Online" },
     { value: "in-person", label: "In-Person" },
-  ]
+  ];
 
   return (
     <div className="space-y-4 mb-8">
@@ -110,17 +119,20 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
               type="button"
               key={value}
               onClick={() => {
-                const isOnlineValue = value === "online"
+                const isOnlineValue = value === "online";
                 onFiltersChange({
                   ...filters,
-                  isOnline: filters.isOnline === isOnlineValue ? null : isOnlineValue,
-                })
+                  isOnline:
+                    filters.isOnline === isOnlineValue ? null : isOnlineValue,
+                });
               }}
               className={cn(
-                chipBase, "whitespace-nowrap",
-                (filters.isOnline === true && value === "online") || (filters.isOnline === false && value === "in-person")
+                chipBase,
+                "whitespace-nowrap",
+                (filters.isOnline === true && value === "online") ||
+                  (filters.isOnline === false && value === "in-person")
                   ? chipActive
-                  : chipInactive
+                  : chipInactive,
               )}
             >
               {label}
@@ -135,12 +147,16 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
             <button
               type="button"
               key={value}
-              onClick={() => onFiltersChange({ ...filters, format: filters.format === value ? null : value })}
+              onClick={() =>
+                onFiltersChange({
+                  ...filters,
+                  format: filters.format === value ? null : value,
+                })
+              }
               className={cn(
-                chipBase, "whitespace-nowrap",
-                filters.format === value
-                  ? chipActive
-                  : chipInactive
+                chipBase,
+                "whitespace-nowrap",
+                filters.format === value ? chipActive : chipInactive,
               )}
             >
               {label}
@@ -167,9 +183,17 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
         <CollapsibleContent>
           <div className="rounded-lg border bg-card p-5 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-sm"><span className="sm:hidden">Filters</span><span className="hidden sm:inline">More Filters</span></h3>
+              <h3 className="font-semibold text-sm">
+                <span className="sm:hidden">Filters</span>
+                <span className="hidden sm:inline">More Filters</span>
+              </h3>
               {activeFilterCount > 0 && (
-                <Button variant="ghost" size="sm" onClick={handleClearFilters} className="gap-1.5 h-7 text-xs text-muted-foreground hover:text-foreground">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleClearFilters}
+                  className="gap-1.5 h-7 text-xs text-muted-foreground hover:text-foreground"
+                >
                   <X className="h-3.5 w-3.5" />
                   Clear all filters
                 </Button>
@@ -184,17 +208,21 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
                   type="button"
                   key={value}
                   onClick={() => {
-                    const isOnlineValue = value === "online"
+                    const isOnlineValue = value === "online";
                     onFiltersChange({
                       ...filters,
-                      isOnline: filters.isOnline === isOnlineValue ? null : isOnlineValue,
-                    })
+                      isOnline:
+                        filters.isOnline === isOnlineValue
+                          ? null
+                          : isOnlineValue,
+                    });
                   }}
                   className={cn(
                     chipBase,
-                    (filters.isOnline === true && value === "online") || (filters.isOnline === false && value === "in-person")
+                    (filters.isOnline === true && value === "online") ||
+                      (filters.isOnline === false && value === "in-person")
                       ? chipActive
-                      : chipInactive
+                      : chipInactive,
                   )}
                 >
                   {label}
@@ -207,12 +235,15 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
                 <button
                   type="button"
                   key={value}
-                  onClick={() => onFiltersChange({ ...filters, format: filters.format === value ? null : value })}
+                  onClick={() =>
+                    onFiltersChange({
+                      ...filters,
+                      format: filters.format === value ? null : value,
+                    })
+                  }
                   className={cn(
                     chipBase,
-                    filters.format === value
-                      ? chipActive
-                      : chipInactive
+                    filters.format === value ? chipActive : chipInactive,
                   )}
                 >
                   {label}
@@ -226,12 +257,15 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
                 <button
                   type="button"
                   key={value}
-                  onClick={() => onFiltersChange({ ...filters, category: filters.category === value ? null : value })}
+                  onClick={() =>
+                    onFiltersChange({
+                      ...filters,
+                      category: filters.category === value ? null : value,
+                    })
+                  }
                   className={cn(
                     chipBase,
-                    filters.category === value
-                      ? chipActive
-                      : chipInactive
+                    filters.category === value ? chipActive : chipInactive,
                   )}
                 >
                   {label}
@@ -243,9 +277,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
                 onClick={() => handleOneDayChange(!filters.oneDayOnly)}
                 className={cn(
                   chipBase,
-                  filters.oneDayOnly
-                    ? chipActive
-                    : chipInactive
+                  filters.oneDayOnly ? chipActive : chipInactive,
                 )}
               >
                 One-day Only
@@ -254,33 +286,54 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <Label className="text-sm font-medium mr-1">Timezone</Label>
-              {([
-                { value: 'any', label: 'Any', color: '' },
-                { value: 'same', label: 'Same', color: 'bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900/40 dark:text-emerald-400 dark:border-emerald-700' },
-                { value: 'close', label: '±1–3h', color: 'bg-sky-100 text-sky-700 border-sky-300 dark:bg-sky-900/40 dark:text-sky-400 dark:border-sky-700' },
-                { value: 'far', label: '±4–8h', color: 'bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-900/40 dark:text-amber-400 dark:border-amber-700' },
-              ] as const).map(({ value, label, color }) => (
+              {(
+                [
+                  { value: "any", label: "Any", color: "" },
+                  {
+                    value: "same",
+                    label: "Same",
+                    color:
+                      "bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-900/40 dark:text-emerald-400 dark:border-emerald-700",
+                  },
+                  {
+                    value: "close",
+                    label: "±1–3h",
+                    color:
+                      "bg-sky-100 text-sky-700 border-sky-300 dark:bg-sky-900/40 dark:text-sky-400 dark:border-sky-700",
+                  },
+                  {
+                    value: "far",
+                    label: "±4–8h",
+                    color:
+                      "bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-900/40 dark:text-amber-400 dark:border-amber-700",
+                  },
+                ] as const
+              ).map(({ value, label, color }) => (
                 <button
                   type="button"
                   key={value}
-                  onClick={() => onFiltersChange({ ...filters, timezoneProximity: value })}
+                  onClick={() =>
+                    onFiltersChange({ ...filters, timezoneProximity: value })
+                  }
                   className={cn(
                     chipBase,
                     filters.timezoneProximity === value
                       ? color || chipActive
-                      : chipInactive
+                      : chipInactive,
                   )}
                 >
                   {label}
                 </button>
               ))}
-              <span className="text-xs text-muted-foreground">Relative to you ({(() => {
-                const offset = -new Date().getTimezoneOffset()
-                const sign = offset >= 0 ? '+' : '-'
-                const h = Math.floor(Math.abs(offset) / 60)
-                const m = Math.abs(offset) % 60
-                return `GMT${sign}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`
-              })()})</span>
+              <span className="text-xs text-muted-foreground">
+                Relative to you ({(() => {
+                  const offset = -new Date().getTimezoneOffset();
+                  const sign = offset >= 0 ? "+" : "-";
+                  const h = Math.floor(Math.abs(offset) / 60);
+                  const m = Math.abs(offset) % 60;
+                  return `GMT${sign}${h}${m ? `:${String(m).padStart(2, "0")}` : ""}`;
+                })()})
+              </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -303,5 +356,5 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
         </CollapsibleContent>
       </Collapsible>
     </div>
-  )
+  );
 }

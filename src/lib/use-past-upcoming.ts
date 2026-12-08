@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
-import { parseTournamentDateRange } from '@/lib/calendar-export';
-import { MONTH_RE } from '@/lib/constants';
-import type { Tournament } from '@/types/tournament';
+import { useMemo } from "react";
+import { parseTournamentDateRange } from "@/lib/calendar-export";
+import { MONTH_RE } from "@/lib/constants";
+import type { Tournament } from "@/types/tournament";
 
 export function usePastUpcoming(tournaments: Tournament[]) {
   return useMemo(() => {
@@ -14,7 +14,7 @@ export function usePastUpcoming(tournaments: Tournament[]) {
 
     for (const t of tournaments) {
       let endDate: Date;
-      const dateStr = t.date || '';
+      const dateStr = t.date || "";
       const hasMonth = MONTH_RE.test(dateStr);
 
       try {

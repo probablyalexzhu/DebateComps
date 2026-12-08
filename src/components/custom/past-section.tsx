@@ -1,12 +1,22 @@
-'use client';
+"use client";
 
-import { ChevronRight } from 'lucide-react';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { EventCard } from '@/components/custom/event-card';
-import { GRID_CLASSNAME } from '@/lib/constants';
-import type { Tournament } from '@/types/tournament';
+import { ChevronRight } from "lucide-react";
+import { EventCard } from "@/components/custom/event-card";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { GRID_CLASSNAME } from "@/lib/constants";
+import type { Tournament } from "@/types/tournament";
 
-export function PastSection({ tournaments, className }: { tournaments: Tournament[]; className?: string }) {
+export function PastSection({
+  tournaments,
+  className,
+}: {
+  tournaments: Tournament[];
+  className?: string;
+}) {
   if (tournaments.length === 0) return null;
 
   return (
@@ -20,7 +30,10 @@ export function PastSection({ tournaments, className }: { tournaments: Tournamen
       <CollapsibleContent>
         <div className={GRID_CLASSNAME}>
           {tournaments.map((tournament, index) => (
-            <EventCard key={`past-${tournament.competitionName}-${index}`} tournament={tournament} />
+            <EventCard
+              key={`past-${tournament.competitionName}-${index}`}
+              tournament={tournament}
+            />
           ))}
         </div>
       </CollapsibleContent>
