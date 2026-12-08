@@ -18,6 +18,8 @@ import { LinkButton } from "@/components/custom/link-button"
 interface EventCardProps {
   tournament: Tournament
   onClose?: () => void
+  /** Reserve the folder tab's height even without a category, so cards in a grid row line up */
+  reserveTabSpace?: boolean
 }
 
 const CATEGORY_CONFIG: Record<string, { label: string; tabColor: string; tabText: string }> = {
@@ -40,7 +42,7 @@ function getTeamCapChipStyle(teamCap: string) {
   return 'bg-muted text-muted-foreground'
 }
 
-export function EventCard({ tournament, onClose }: EventCardProps) {
+export function EventCard({ tournament, onClose, reserveTabSpace = true }: EventCardProps) {
   const tournamentId = getTournamentId(tournament.competitionName, tournament.date)
 
   const [isSaved, setIsSaved] = useState(false)
@@ -73,8 +75,7 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
   const category = tournament.category ? CATEGORY_CONFIG[tournament.category] : undefined
 
   return (
-    // pt-6 reserves room for the folder tab on every card so rows stay aligned
-    <div className="relative h-full pt-6 flex flex-col">
+    <div className={cn("relative h-full flex flex-col", (category || reserveTabSpace) && "pt-6")}>
       {category && (
         <div
           className={cn(
