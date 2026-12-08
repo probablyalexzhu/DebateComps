@@ -205,7 +205,7 @@ Bookmark tournaments for later. The saved page fetches from all sources and dedu
 Tournaments whose end date has passed are automatically moved to a collapsible "Past" section at the bottom of both the main page and saved page.
 
 ### Dark Mode
-Toggle between light and dark themes. Your preference is saved automatically.
+The site opens in dark mode. Toggle to light mode and your choice is saved for future visits.
 
 ## Performance
 

@@ -12,38 +12,21 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  // Dark is the default. The inline script in layout.tsx has already applied the
+  // right class before paint, so we only read it back here rather than re-applying,
+  // which would flash the wrong theme.
+  const [theme, setTheme] = useState<Theme>("dark");
 
-  // Initialize theme from localStorage or system preference
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme") as Theme | null;
-    let initialTheme: Theme = "light";
-
-    if (storedTheme) {
-      initialTheme = storedTheme;
-    } else if (
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-    ) {
-      initialTheme = "dark";
-    }
-
-    setTheme(initialTheme);
+    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
   }, []);
 
-  // Apply theme to DOM
-  useEffect(() => {
-    const html = document.documentElement;
-    if (theme === "dark") {
-      html.classList.add("dark");
-    } else {
-      html.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
+  // Only an explicit toggle is saved, so visitors who never choose keep the default
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.classList.toggle("dark", next === "dark");
+    localStorage.setItem("theme", next);
+    setTheme(next);
   };
 
   return (
