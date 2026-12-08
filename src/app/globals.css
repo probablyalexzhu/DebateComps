@@ -127,14 +127,15 @@
   --shadow-xl: 0px 4px 12px 2px hsl(35.0000 9.8361% 23.9216% / 0.10), 0px 8px 10px 1px hsl(35.0000 9.8361% 23.9216% / 0.10);
   --shadow-2xl: 0px 4px 12px 2px hsl(35.0000 9.8361% 23.9216% / 0.25);
   --tracking-normal: 0.025em;
+  /* Category tab colours. Label text must keep >= 4.5:1 contrast (WCAG AA for small text) */
   --tab-premier: oklch(0.75 0.18 55);
-  --tab-premier-text: oklch(1.00 0 0);
+  --tab-premier-text: oklch(0.18 0.01 55);
   --tab-wudc: oklch(0.72 0.16 175);
-  --tab-wudc-text: oklch(1.00 0 0);
-  --tab-large: oklch(0.58 0.13 250);
+  --tab-wudc-text: oklch(0.18 0.01 175);
+  --tab-large: oklch(0.56 0.13 250);
   --tab-large-text: oklch(1.00 0 0);
   --tab-rr: oklch(0.66 0.16 145);
-  --tab-rr-text: oklch(1.00 0 0);
+  --tab-rr-text: oklch(0.18 0.01 145);
 }
 
 .dark {
@@ -193,11 +194,11 @@
   --tab-premier: oklch(0.72 0.14 55);
   --tab-premier-text: oklch(0.18 0.01 55);
   --tab-wudc: oklch(0.62 0.15 175);
-  --tab-wudc-text: oklch(0.95 0.01 175);
+  --tab-wudc-text: oklch(0.18 0.01 175);
   --tab-large: oklch(0.60 0.13 250);
-  --tab-large-text: oklch(0.95 0.01 250);
+  --tab-large-text: oklch(0.18 0.01 250);
   --tab-rr: oklch(0.60 0.13 145);
-  --tab-rr-text: oklch(0.95 0.02 145);
+  --tab-rr-text: oklch(0.18 0.01 145);
 }
 
 @layer base {
