@@ -126,15 +126,53 @@ const MONTH_RE =
   /^(january|february|march|april|may|june|july|august|september|october|november|december)$/i;
 const NEW_YEAR_MONTHS_RE = /^(january|february|march|april)$/i;
 
+/** Matches a season like "2026-2027" or "2026 - 2027" and returns its start year. */
+const SEASON_RE = /\b(20\d{2})\s*[-–—/]\s*(20\d{2})\b/;
+function parseSeasonStartYear(text: string): number | null {
+  const m = text.match(SEASON_RE);
+  if (!m) return null;
+  const start = Number(m[1]);
+  return Number(m[2]) === start + 1 ? start : null;
+}
+
 /**
- * Start year of the CUSID calendar cycle. The schedule runs May–April (the
- * sheet's first month is May), so before May we are still in the previous
- * cycle. Used to label undated event rows with the correct calendar year:
- * May–Dec → start year, Jan–Apr → start year + 1.
+ * Start year of the season a single-season sheet covers. Read from the sheet
+ * itself (spreadsheet title, then the text above the header row) so it follows
+ * whichever sheet the config points at, never the clock. Falls back to the
+ * config's seasonStartYear when the sheet has no recognisable "YYYY-YYYY".
  */
-function academicStartYear(): number {
-  const now = new Date();
-  return now.getMonth() >= 4 ? now.getFullYear() : now.getFullYear() - 1;
+function resolveSeasonStartYear(
+  ctx: SheetContext,
+  config: SourceConfig,
+): number {
+  const sourceId = config.id;
+  const configured = config.seasonStartYear;
+  if (configured === undefined)
+    throw new Error(`[${sourceId}] seasonStartYear is not configured`);
+
+  const fromTitle = parseSeasonStartYear(ctx.spreadsheetTitle);
+  const fromHeader =
+    ctx.preHeaderText.map(parseSeasonStartYear).find((y) => y !== null) ?? null;
+
+  if (fromTitle !== null && fromHeader !== null && fromTitle !== fromHeader) {
+    console.warn(
+      `[${sourceId}] Spreadsheet title says season ${fromTitle} but header says ${fromHeader}; using the title.`,
+    );
+  }
+
+  const fromSheet = fromTitle ?? fromHeader;
+  if (fromSheet === null) {
+    console.warn(
+      `[${sourceId}] No "YYYY-YYYY" season found in the sheet; using configured seasonStartYear ${configured}.`,
+    );
+    return configured;
+  }
+  if (fromSheet !== configured) {
+    console.warn(
+      `[${sourceId}] Sheet says season ${fromSheet} but seasonStartYear is ${configured}; using the sheet. Update seasonStartYear.`,
+    );
+  }
+  return fromSheet;
 }
 
 // --- Types ---
@@ -142,6 +180,13 @@ function academicStartYear(): number {
 export interface SheetRange {
   label: string;
   range: string;
+}
+
+/** Sheet-level text available before rows are processed. */
+export interface SheetContext {
+  spreadsheetTitle: string;
+  /** Non-empty cell text from rows above the header row */
+  preHeaderText: string[];
 }
 
 export interface SourceConfig {
@@ -155,6 +200,8 @@ export interface SourceConfig {
 
   sheetId: string;
   ranges: () => SheetRange[];
+  /** For single-season sheets: fallback season start year if the sheet doesn't state one */
+  seasonStartYear?: number;
 
   headerDetection: "firstCellEquals" | "anyCellContains";
   headerDetectionValue: string;
@@ -173,7 +220,10 @@ export interface SourceConfig {
   postRow?: (tournament: Record<string, string>) => void;
 
   statefulIteration?: {
-    initialState: () => Record<string, string>;
+    initialState: (
+      ctx: SheetContext,
+      config: SourceConfig,
+    ) => Record<string, string>;
     processRow: (
       cells: CellData[],
       filledCount: number,
@@ -319,6 +369,9 @@ const canadaConfig: SourceConfig = {
   // wasn't updated when the content was rolled forward, so we omit the tab name
   // and read the first (only) sheet — robust to the stale title.
   ranges: () => [{ label: "", range: "A1:G1000" }],
+  // CUSID publishes a new spreadsheet each season (runs May–April). Update this
+  // with sheetId. It's only a fallback: the season is read from the sheet first.
+  seasonStartYear: 2026,
 
   headerDetection: "firstCellEquals",
   headerDetectionValue: "Date",
@@ -377,13 +430,18 @@ const canadaConfig: SourceConfig = {
   },
 
   statefulIteration: {
-    initialState: () => ({ currentYear: String(academicStartYear()) }),
+    // Undated rows get a year from the month header above them:
+    // May–Dec → season start year, Jan–Apr → start year + 1.
+    initialState: (ctx, config) => {
+      const start = resolveSeasonStartYear(ctx, config);
+      return { currentYear: String(start), nextYear: String(start + 1) };
+    },
     processRow: (cells, filledCount, firstVal, state) => {
       if (!firstVal) return "skip";
 
       if (filledCount <= 1 && MONTH_RE.test(firstVal)) {
         if (NEW_YEAR_MONTHS_RE.test(firstVal))
-          state.currentYear = String(academicStartYear() + 1);
+          state.currentYear = state.nextYear;
         return "skip";
       }
 

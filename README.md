@@ -40,6 +40,8 @@ The app uses a **config-driven** approach to multi-source tournament fetching. E
 - Category color mappings for row classification
 - Optional stateful iteration (e.g., Canada's month-header rows)
 
+**Canada's yearly switch:** CUSID publishes a new spreadsheet each season (May–April). When it does, update `sheetId`, `sheetUrl` and `seasonStartYear` in the Canada config. The season used to date rows is read from the sheet's title (e.g. "2026-2027"), falling back to the header text and then `seasonStartYear`; any mismatch is logged as a server warning.
+
 A single `fetchTournaments(sourceId)` function in `src/lib/fetch-tournaments.ts` handles all sources via these configs, eliminating per-source route files.
 
 ### Data Flow

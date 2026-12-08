@@ -6,13 +6,14 @@ import {
 } from "@/lib/sheets";
 import {
   cleanNewlines,
+  type SheetContext,
   SOURCE_CONFIGS,
   type SourceConfig,
 } from "@/lib/sources";
 import type { Tournament } from "@/types/tournament";
 
 const SHEETS_FIELDS =
-  "sheets(data(rowData(values(formattedValue,hyperlink,textFormatRuns(format(link(uri)),startIndex),effectiveFormat(backgroundColor)))))";
+  "properties(title),sheets(data(rowData(values(formattedValue,hyperlink,textFormatRuns(format(link(uri)),startIndex),effectiveFormat(backgroundColor)))))";
 
 export async function fetchTournaments(
   sourceId: string,
@@ -62,10 +63,20 @@ export async function fetchTournaments(
       );
       const dataRows = rowData.slice(headerIndex + 1);
 
+      const sheetContext: SheetContext = {
+        spreadsheetTitle: json.properties?.title ?? "",
+        preHeaderText: rowData
+          .slice(0, headerIndex)
+          .flatMap((row) => row.values || [])
+          .map((cell) => (cell.formattedValue || "").trim())
+          .filter(Boolean),
+      };
+
       return config.statefulIteration
         ? processRowsStateful(
             config,
             config.statefulIteration,
+            sheetContext,
             dataRows,
             headerRow,
           )
@@ -104,10 +115,11 @@ function processRowsStateless(
 function processRowsStateful(
   config: SourceConfig,
   si: NonNullable<SourceConfig["statefulIteration"]>,
+  sheetContext: SheetContext,
   dataRows: { values?: CellData[] }[],
   headerRow: string[],
 ): Tournament[] {
-  const state = si.initialState();
+  const state = si.initialState(sheetContext, config);
   const tournaments: Tournament[] = [];
 
   for (const row of dataRows) {
