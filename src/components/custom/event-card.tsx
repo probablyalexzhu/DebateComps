@@ -70,34 +70,31 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
   // Anything without a number ("None", "No cap", "N/A", "TBD", blank...) shows as Teams TBA
   const teamCapDisplay = /\d/.test(rawTeamCap) ? `${rawTeamCap} Teams` : 'Teams TBA'
 
-  const hasCategory = !!tournament.category
+  const category = tournament.category ? CATEGORY_CONFIG[tournament.category] : undefined
 
   return (
-    <div className={cn("group/card relative h-full", hasCategory && "hover:z-20")}>
-      {hasCategory && (
+    // pt-6 reserves room for the folder tab on every card so rows stay aligned
+    <div className="relative h-full pt-6 flex flex-col">
+      {category && (
         <div
           className={cn(
-            "absolute top-0 bottom-0 left-0 right-0 rounded-xl",
-            "-translate-y-3 md:translate-y-0 md:-translate-x-[4px] md:group-hover/card:-translate-x-3 md:group-hover/card:-translate-y-[3px]",
-            "transition-transform duration-300 ease-[cubic-bezier(0.25,1.3,0.5,1)]",
-            "flex md:items-center md:justify-start md:pl-0.5 items-start justify-center pt-0.5",
-            CATEGORY_CONFIG[tournament.category]?.tabColor,
+            "absolute top-0 left-0 h-6 px-3 flex items-center rounded-t-md",
+            "text-xs font-extrabold uppercase tracking-widest whitespace-nowrap",
+            category.tabColor,
+            category.tabText,
           )}
         >
-          <span
-            className={cn(
-              "text-sm font-extrabold uppercase tracking-widest whitespace-nowrap md:[writing-mode:vertical-rl] md:rotate-180",
-              CATEGORY_CONFIG[tournament.category]?.tabText,
-            )}
-          >
-            {CATEGORY_CONFIG[tournament.category]?.label}
-          </span>
+          {category.label}
         </div>
       )}
+      {category && (
+        // Coloured top edge drawn over the card's border (not as border-top) so it meets
+        // the tab and both sides flush instead of mitring into the grey side borders
+        <div className={cn("absolute top-6 inset-x-0 h-[3px] z-10 rounded-tr-sm", category.tabColor)} />
+      )}
       <Card className={cn(
-        "relative z-10 overflow-hidden h-full flex flex-col pt-0 pb-0",
-        hasCategory && "rounded-t-none md:rounded-t-xl",
-        hasCategory && "translate-y-3 md:translate-y-0 md:translate-x-0 md:transition-transform md:duration-300 md:ease-[cubic-bezier(0.25,1.3,0.5,1)] md:group-hover/card:translate-x-3 md:group-hover/card:translate-y-[3px]",
+        "relative overflow-hidden flex-1 flex flex-col pt-0 pb-0",
+        category && "rounded-tl-none",
       )}>
       <CardContent className="p-5 flex flex-col flex-1">
         <div className="space-y-4 flex-1">
