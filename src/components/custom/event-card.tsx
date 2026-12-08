@@ -103,7 +103,7 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
         <div className="space-y-4 flex-1">
           <div className="flex items-start justify-between">
             {flag.type === 'code' ? (
-              <span className={`fi fi-${flag.code} rounded-[0.375rem]`} style={{ fontSize: '1.5rem' }} />
+              <span className={`fi fi-${flag.code} rounded-sm`} style={{ fontSize: '1.5rem' }} />
             ) : flag.emoji === '💻' ? (
               <Wifi className="h-6 w-6 text-foreground" />
             ) : (
@@ -112,7 +112,7 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
             <div className="flex items-center">
               <button
                 onClick={handleToggleSave}
-                className="-m-1.5 p-2.5 ml-3 rounded-full hover:bg-muted transition-colors cursor-pointer shrink-0"
+                className="-m-1.5 p-2.5 ml-3 rounded-sm hover:bg-muted transition-colors cursor-pointer shrink-0"
                 aria-label={isSaved ? "Remove from saved" : "Save tournament"}
               >
                 <Bookmark className={cn("h-5 w-5", isSaved && "fill-current")} />
@@ -120,7 +120,7 @@ export function EventCard({ tournament, onClose }: EventCardProps) {
               {onClose && (
                 <button
                   onClick={onClose}
-                  className="-m-1.5 p-2.5 ml-1 rounded-full hover:bg-muted transition-colors cursor-pointer shrink-0"
+                  className="-m-1.5 p-2.5 ml-1 rounded-sm hover:bg-muted transition-colors cursor-pointer shrink-0"
                   aria-label="Close"
                 >
                   <X className="h-5 w-5" />

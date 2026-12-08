@@ -233,7 +233,7 @@ export function TournamentsPage({ source }: { source: string }) {
       <div className="flex flex-col justify-center pt-10 pb-6">
         <h1 className="text-4xl font-bold mb-2 font-serif tracking-tight">
           {pageTitle}
-          {sourceInfo.flagCode && <span className={`fi fi-${sourceInfo.flagCode} rounded-[0.375rem] ml-3 align-middle relative -top-[0.25rem]`} style={{ fontSize: '1.75rem' }} />}
+          {sourceInfo.flagCode && <span className={`fi fi-${sourceInfo.flagCode} rounded-sm ml-3 align-middle relative -top-[0.25rem]`} style={{ fontSize: '1.75rem' }} />}
         </h1>
         <p className="text-muted-foreground">Where debaters, adjudicators, and organizers come together to find the best competitions.</p>
         <p className="text-xs text-muted-foreground/70 mt-2">Data from <a href={sourceInfo.sheetUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">{sourceInfo.sheetName}</a></p>

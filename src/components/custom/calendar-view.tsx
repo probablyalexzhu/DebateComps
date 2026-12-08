@@ -111,27 +111,27 @@ export function CalendarView({ tournaments, onSelectEvent }: CalendarViewProps) 
         {currentView !== 'agenda' && (
           <div className="flex items-center gap-4 pb-4 border-b border-border flex-wrap">
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded" style={{ backgroundColor: 'oklch(from var(--secondary) l calc(c * 0.5) h)' }}></div>
+              <div className="w-4 h-4 rounded-sm" style={{ backgroundColor: 'oklch(from var(--secondary) l calc(c * 0.5) h)' }}></div>
               <span className="text-sm text-foreground">Online</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded" style={{ backgroundColor: 'oklch(from var(--primary) l calc(c * 0.5) h)' }}></div>
+              <div className="w-4 h-4 rounded-sm" style={{ backgroundColor: 'oklch(from var(--primary) l calc(c * 0.5) h)' }}></div>
               <span className="text-sm text-foreground">In-Person</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-1 h-4 rounded-full" style={{ backgroundColor: 'var(--tab-large)' }}></div>
+              <div className="w-1 h-4 rounded-sm" style={{ backgroundColor: 'var(--tab-large)' }}></div>
               <span className="text-sm text-foreground">Large Tournament</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-1 h-4 rounded-full" style={{ backgroundColor: 'var(--tab-premier)' }}></div>
+              <div className="w-1 h-4 rounded-sm" style={{ backgroundColor: 'var(--tab-premier)' }}></div>
               <span className="text-sm text-foreground">Premier Regional</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-1 h-4 rounded-full" style={{ backgroundColor: 'var(--tab-wudc)' }}></div>
+              <div className="w-1 h-4 rounded-sm" style={{ backgroundColor: 'var(--tab-wudc)' }}></div>
               <span className="text-sm text-foreground">WUDC</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-1 h-4 rounded-full" style={{ backgroundColor: 'var(--tab-rr)' }}></div>
+              <div className="w-1 h-4 rounded-sm" style={{ backgroundColor: 'var(--tab-rr)' }}></div>
               <span className="text-sm text-foreground">Round Robin</span>
             </div>
           </div>

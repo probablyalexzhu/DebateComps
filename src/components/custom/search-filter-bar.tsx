@@ -69,7 +69,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
     filters.timezoneProximity !== 'any',
   ].filter(Boolean).length
 
-  const chipBase = "h-8 px-3 text-sm rounded-full border transition-colors cursor-pointer"
+  const chipBase = "h-8 px-3 text-sm rounded-sm border transition-colors cursor-pointer"
   const chipActive = "bg-foreground text-background border-foreground"
   const chipInactive = "bg-transparent text-muted-foreground border-border hover:bg-muted hover:text-foreground hover:border-foreground/40"
 
@@ -152,7 +152,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
               <SlidersHorizontal className="h-4 w-4" />
               <span className="hidden sm:inline">Filters</span>
               {activeFilterCount > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
+                <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-primary text-xs text-primary-foreground">
                   {activeFilterCount}
                 </span>
               )}
