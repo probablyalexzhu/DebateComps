@@ -347,6 +347,21 @@
   background-color: transparent !important;
 }
 
+/* library default is hard-coded white, so theme it like our popovers */
+.rbc-overlay {
+  background-color: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18), 0 2px 4px -2px rgb(0 0 0 / 0.08) !important;
+}
+
+.rbc-overlay-header {
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--popover-foreground) !important;
+  font-weight: 600 !important;
+}
+
 /* Toolbar styles */
 .rbc-toolbar {
   margin-bottom: 1rem;
