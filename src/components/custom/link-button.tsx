@@ -3,7 +3,6 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
 import type { LinkEntry } from "@/lib/sheets"
 
 interface LinkButtonProps {
@@ -84,7 +83,7 @@ export function LinkButton({
 function LinkRow({ entry }: { entry: LinkEntry }) {
   const display = displayUrl(entry.url)
   const labelText = entry.label?.trim() || display
-  const subtext = entry.label && entry.label.trim() ? display : null
+  const subtext = entry.label?.trim() ? display : null
 
   return (
     <a
@@ -116,7 +115,7 @@ function displayUrl(url: string): string {
     const u = new URL(url.startsWith("http") ? url : `https://${url}`)
     const host = u.hostname.replace(/^www\./, "")
     const path = (u.pathname + (u.search || "")).replace(/^\/+/, "")
-    const trimmedPath = path.length > 24 ? path.slice(0, 22) + "…" : path
+    const trimmedPath = path.length > 24 ? `${path.slice(0, 22)}…` : path
     return trimmedPath ? `${host}/${trimmedPath}` : host
   } catch {
     return url

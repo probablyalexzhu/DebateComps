@@ -107,6 +107,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
         <div className="hidden sm:flex items-center gap-1.5">
           {eventTypeOptions.map(({ value, label }) => (
             <button
+              type="button"
               key={value}
               onClick={() => {
                 const isOnlineValue = value === "online"
@@ -132,6 +133,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
         <div className="hidden md:flex items-center gap-1.5">
           {formatOptions.map(({ value, label }) => (
             <button
+              type="button"
               key={value}
               onClick={() => onFiltersChange({ ...filters, format: filters.format === value ? null : value })}
               className={cn(
@@ -179,6 +181,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
               <Label className="text-sm font-medium mr-1">Event Type</Label>
               {eventTypeOptions.map(({ value, label }) => (
                 <button
+                  type="button"
                   key={value}
                   onClick={() => {
                     const isOnlineValue = value === "online"
@@ -202,6 +205,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
               <Label className="text-sm font-medium mr-1">Format</Label>
               {formatOptions.map(({ value, label }) => (
                 <button
+                  type="button"
                   key={value}
                   onClick={() => onFiltersChange({ ...filters, format: filters.format === value ? null : value })}
                   className={cn(
@@ -220,6 +224,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
               <Label className="text-sm font-medium mr-1">Category</Label>
               {categoryOptions.map(({ value, label }) => (
                 <button
+                  type="button"
                   key={value}
                   onClick={() => onFiltersChange({ ...filters, category: filters.category === value ? null : value })}
                   className={cn(
@@ -234,6 +239,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
               ))}
               <div className="w-px h-5 bg-border shrink-0" />
               <button
+                type="button"
                 onClick={() => handleOneDayChange(!filters.oneDayOnly)}
                 className={cn(
                   chipBase,
@@ -255,6 +261,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
                 { value: 'far', label: '±4–8h', color: 'bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-900/40 dark:text-amber-400 dark:border-amber-700' },
               ] as const).map(({ value, label, color }) => (
                 <button
+                  type="button"
                   key={value}
                   onClick={() => onFiltersChange({ ...filters, timezoneProximity: value })}
                   className={cn(

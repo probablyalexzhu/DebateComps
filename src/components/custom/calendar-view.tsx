@@ -1,11 +1,11 @@
 'use client'
 
-import { Calendar, View } from 'react-big-calendar'
+import { Calendar, type View } from 'react-big-calendar'
 import { dateFnsLocalizer } from 'react-big-calendar'
 import { format, startOfWeek, getDay } from 'date-fns'
 import { enUS } from 'date-fns/locale'
 import 'react-big-calendar/lib/css/react-big-calendar.css'
-import { Tournament } from '@/types/tournament'
+import type { Tournament } from '@/types/tournament'
 import { parseTournamentDateRange } from '@/lib/calendar-export'
 import { Card } from '@/components/ui/card'
 import { Dialog, DialogPortal, DialogOverlay } from '@/components/ui/dialog'
@@ -79,7 +79,7 @@ export function CalendarView({ tournaments, onSelectEvent }: CalendarViewProps) 
             resource: tournament,
             allDay: true,
           } as CalendarEvent & { allDay: boolean }
-        } catch (error) {
+        } catch {
           // Skip tournaments with invalid dates
           return null
         }
@@ -170,7 +170,9 @@ export function CalendarView({ tournaments, onSelectEvent }: CalendarViewProps) 
       <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
         <DialogPortal>
           <DialogOverlay />
+          {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: click-outside to close; Escape is handled by the Radix Dialog */}
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={() => setSelectedEvent(null)}>
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: only stops clicks inside the card from closing the dialog */}
             <div
               role="dialog"
               aria-modal="true"

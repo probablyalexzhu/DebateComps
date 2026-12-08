@@ -1,4 +1,4 @@
-import { CellData } from './sheets';
+import type { CellData } from './sheets';
 
 // --- Reusable transforms ---
 
@@ -6,7 +6,7 @@ export const cleanNewlines = (v: string) =>
   v.replace(/([,;:.!?]) *\n/g, '$1 ').replace(/\n/g, ', ');
 
 const stripWhitespace = (v: string) => v.replace(/\s+/g, '');
-const stripOperatorSpaces = (v: string) => v.replace(/\s*([=+\-])\s*/g, '$1');
+const stripOperatorSpaces = (v: string) => v.replace(/\s*([=+-])\s*/g, '$1');
 
 const appendYearIfMissing =
   (test: RegExp) =>
@@ -47,7 +47,7 @@ function resolveCanadaInfo(institution: string): { location: string; iana: strin
 function timezoneAbbr(iana: string, dateStr: string): string {
   try {
     let date = new Date(dateStr);
-    if (isNaN(date.getTime())) date = new Date();
+    if (Number.isNaN(date.getTime())) date = new Date();
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: iana, timeZoneName: 'short' }).formatToParts(date);
     return parts.find(p => p.type === 'timeZoneName')?.value || iana;
   } catch {

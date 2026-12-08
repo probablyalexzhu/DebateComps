@@ -56,8 +56,7 @@ export function extractCellLinks(cell: CellData | undefined): LinkEntry[] {
   }
 
   const urlRegex = /https?:\/\/[^\s)>\]]+/g;
-  let m: RegExpExecArray | null;
-  while ((m = urlRegex.exec(text)) !== null) {
+  for (const m of text.matchAll(urlRegex)) {
     const start = m.index;
     const url = m[0];
     const dup = collected.some(c => c.url === url || (start >= c.startIndex && start < c.endIndex));
@@ -95,7 +94,7 @@ function deriveLinkLabel(precedingText: string): string | null {
   if (!trimmed) return null;
   const segments = trimmed.split(/\n+/);
   const lastLine = segments[segments.length - 1].trim();
-  const labelMatch = lastLine.match(/([^:\-\n]+?)\s*[:\-]\s*$/);
+  const labelMatch = lastLine.match(/([^:\-\n]+?)\s*[:-]\s*$/);
   if (!labelMatch) return null;
   const label = labelMatch[1].trim();
   if (!label || label.length > 40) return null;

@@ -48,6 +48,7 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script that sets the theme class before first paint
           dangerouslySetInnerHTML={{
             __html: `
               // Dark by default; only an explicit choice from the theme toggle switches to light

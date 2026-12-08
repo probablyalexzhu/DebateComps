@@ -121,7 +121,8 @@ for (const [name, code] of Object.entries(countryToCode)) {
 function findCountryCode(text: string): string | null {
   const trimmed = text.trim().toLowerCase()
   // Direct lookup
-  if (lowerCaseMap.has(trimmed)) return lowerCaseMap.get(trimmed)!
+  const direct = lowerCaseMap.get(trimmed)
+  if (direct) return direct
   // Check if text contains a country name (longer names first to prefer "South Korea" over just matching a substring)
   const sorted = [...lowerCaseMap.entries()].sort((a, b) => b[0].length - a[0].length)
   for (const [name, code] of sorted) {

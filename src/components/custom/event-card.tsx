@@ -10,7 +10,7 @@ import { getCountryFlag } from "@/lib/country-flags"
 import { cn } from "@/lib/utils"
 import { toggleSavedTournament, isTournamentSaved } from "@/lib/saved-tournaments"
 import { generateGoogleCalendarUrl } from "@/lib/calendar-export"
-import { Tournament } from "@/types/tournament"
+import type { Tournament } from "@/types/tournament"
 import { getTimezoneDiff } from "@/lib/timezone"
 import { getTournamentId } from "@/lib/tournament-id"
 import { LinkButton } from "@/components/custom/link-button"
@@ -38,7 +38,7 @@ function getFormatChipStyle(format: string) {
 
 function getTeamCapChipStyle(teamCap: string) {
   const cap = parseInt(teamCap, 10)
-  if (!isNaN(cap) && cap >= 80) return 'bg-primary/20 text-primary border-primary/40'
+  if (!Number.isNaN(cap) && cap >= 80) return 'bg-primary/20 text-primary border-primary/40'
   return 'bg-muted text-muted-foreground'
 }
 
@@ -109,6 +109,7 @@ export function EventCard({ tournament, onClose, reserveTabSpace = true }: Event
             )}
             <div className="flex items-center">
               <button
+                type="button"
                 onClick={handleToggleSave}
                 className="-m-1.5 p-2.5 ml-3 rounded-sm hover:bg-muted transition-colors cursor-pointer shrink-0"
                 aria-label={isSaved ? "Remove from saved" : "Save tournament"}
@@ -117,6 +118,7 @@ export function EventCard({ tournament, onClose, reserveTabSpace = true }: Event
               </button>
               {onClose && (
                 <button
+                  type="button"
                   onClick={onClose}
                   className="-m-1.5 p-2.5 ml-1 rounded-sm hover:bg-muted transition-colors cursor-pointer shrink-0"
                   aria-label="Close"

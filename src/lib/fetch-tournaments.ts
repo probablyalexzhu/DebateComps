@@ -1,6 +1,6 @@
-import { Tournament } from '@/types/tournament';
-import { CellData, extractCellValue, extractCellLinks, getCategoryFromColor } from '@/lib/sheets';
-import { SOURCE_CONFIGS, SourceConfig, cleanNewlines } from '@/lib/sources';
+import type { Tournament } from '@/types/tournament';
+import { type CellData, extractCellValue, extractCellLinks, getCategoryFromColor } from '@/lib/sheets';
+import { SOURCE_CONFIGS, type SourceConfig, cleanNewlines } from '@/lib/sources';
 
 const SHEETS_FIELDS = 'sheets(data(rowData(values(formattedValue,hyperlink,textFormatRuns(format(link(uri)),startIndex),effectiveFormat(backgroundColor)))))';
 
@@ -37,7 +37,7 @@ export async function fetchTournaments(sourceId: string): Promise<Tournament[]> 
       const dataRows = rowData.slice(headerIndex + 1);
 
       return config.statefulIteration
-        ? processRowsStateful(config, dataRows, headerRow)
+        ? processRowsStateful(config, config.statefulIteration, dataRows, headerRow)
         : processRowsStateless(config, dataRows, headerRow, label);
     }),
   );
@@ -70,10 +70,10 @@ function processRowsStateless(
 
 function processRowsStateful(
   config: SourceConfig,
+  si: NonNullable<SourceConfig['statefulIteration']>,
   dataRows: { values?: CellData[] }[],
   headerRow: string[],
 ): Tournament[] {
-  const si = config.statefulIteration!;
   const state = si.initialState();
   const tournaments: Tournament[] = [];
 

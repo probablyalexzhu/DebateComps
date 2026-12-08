@@ -6,8 +6,8 @@ import { startOfWeek, endOfWeek, format, isWithinInterval } from "date-fns";
 
 import { EventCard } from "@/components/custom/event-card";
 import { ViewToggle } from "@/components/custom/view-toggle";
-import { Tournament } from "@/types/tournament";
-import { FilterState, SearchFilterBar } from "@/components/custom/search-filter-bar";
+import type { Tournament } from "@/types/tournament";
+import { type FilterState, SearchFilterBar } from "@/components/custom/search-filter-bar";
 import { CalendarView } from "@/components/custom/calendar-view";
 import { parseTournamentDateRange } from "@/lib/calendar-export";
 import { SOURCE_CONFIGS } from "@/lib/sources";
@@ -103,8 +103,8 @@ export function TournamentsPage({ source }: { source: string }) {
       }
 
       // Team cap range filter
-      const teamCapNum = parseInt(tournament.teamCap)
-      if (!isNaN(teamCapNum)) {
+      const teamCapNum = parseInt(tournament.teamCap, 10)
+      if (!Number.isNaN(teamCapNum)) {
         if (teamCapNum < filters.teamCapMin || teamCapNum > filters.teamCapMax) {
           return false
         }
@@ -200,7 +200,7 @@ export function TournamentsPage({ source }: { source: string }) {
     observerRef.current.observe(node);
   }, []);
 
-  const fetchTournaments = async (bypassCache = false) => {
+  const fetchTournaments = useCallback(async (bypassCache = false) => {
     setIsRefreshing(true);
     try {
       const url = bypassCache
@@ -220,13 +220,13 @@ export function TournamentsPage({ source }: { source: string }) {
       setLoading(false);
       setIsRefreshing(false);
     }
-  };
+  }, [source]);
 
   useEffect(() => {
     setLoading(true);
     setVisibleCount(ITEMS_PER_BATCH);
     fetchTournaments();
-  }, [source]);
+  }, [fetchTournaments]);
 
   const pageHeader = (
     <header className="mb-10">

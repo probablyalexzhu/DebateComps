@@ -138,14 +138,13 @@ export default function SavedPage() {
                 <Copy className="h-4 w-4" />
                 Copy Tournament Details
               </Button>
-              <span
+              <output
                 className={`pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 rounded-md bg-foreground px-3 py-1 text-xs text-background transition-all ${
                   copyFeedback === 'idle' ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
                 }`}
-                role="status"
               >
                 {copyFeedback !== 'error' ? 'Copied!' : 'Copy failed'}
-              </span>
+              </output>
             </div>
           </div>
         )}

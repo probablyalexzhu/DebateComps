@@ -106,7 +106,7 @@ export function parseTournamentDateRange(dateStr: string): { startDate: Date; en
 
   // Extract year
   const yearMatch = cleaned.match(/\b(20\d{2})\b/);
-  const baseYear = yearMatch ? parseInt(yearMatch[1]) : new Date().getFullYear();
+  const baseYear = yearMatch ? parseInt(yearMatch[1], 10) : new Date().getFullYear();
 
   // Remove year so its digits don't get mistaken for a day number
   const withoutYear = cleaned.replace(/\b20\d{2}\b/g, '').replace(/\s+/g, ' ').trim();
@@ -125,7 +125,7 @@ export function parseTournamentDateRange(dateStr: string): { startDate: Date; en
     const monthMatch = part.match(MONTH_RE);
     const month = monthMatch ? (MONTHS[monthMatch[1].toLowerCase()] ?? null) : null;
     const dayMatch = part.match(DAY_RE);
-    const day = dayMatch ? parseInt(dayMatch[1]) : null;
+    const day = dayMatch ? parseInt(dayMatch[1], 10) : null;
     return { month, day };
   }
 

@@ -18,6 +18,7 @@ export function ViewToggle({ viewMode, onViewModeChange, onRefresh, isRefreshing
     <div className="flex items-center justify-between gap-2 mb-6 border-b">
       <div className="flex gap-2">
         <button
+          type="button"
           onClick={() => onViewModeChange('grid')}
           className={cn(
             "px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px cursor-pointer",
@@ -32,6 +33,7 @@ export function ViewToggle({ viewMode, onViewModeChange, onRefresh, isRefreshing
           </div>
         </button>
         <button
+          type="button"
           onClick={() => onViewModeChange('calendar')}
           className={cn(
             "px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px cursor-pointer",
