@@ -74,7 +74,7 @@ export function SearchFilterBar({ filters, onFiltersChange }: SearchFilterBarPro
   const chipInactive = "bg-transparent text-muted-foreground border-border hover:bg-muted hover:text-foreground hover:border-foreground/40"
 
   const categoryOptions = [
-    { value: "large", label: "Large" },
+    { value: "large", label: "Large Comp" },
     { value: "premier", label: "Premier Regional" },
     { value: "wudc", label: "WUDC" },
     { value: "rr", label: "Round Robin" },

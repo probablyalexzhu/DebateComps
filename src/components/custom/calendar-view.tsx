@@ -120,7 +120,7 @@ export function CalendarView({ tournaments, onSelectEvent }: CalendarViewProps) 
             </div>
             <div className="flex items-center gap-2">
               <div className="w-1 h-4 rounded-sm" style={{ backgroundColor: 'var(--tab-large)' }}></div>
-              <span className="text-sm text-foreground">Large Tournament</span>
+              <span className="text-sm text-foreground">Large Comp</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-1 h-4 rounded-sm" style={{ backgroundColor: 'var(--tab-premier)' }}></div>

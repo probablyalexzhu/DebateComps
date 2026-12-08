@@ -193,7 +193,7 @@ Visualize tournaments on a calendar. Available in month, week, day, and agenda v
 - **Search** by tournament name or location
 - **Filter** by format (BP, AP, Other)
 - **Filter** by type (online/in-person)
-- **Filter** by category (Premier Regional, Large, WUDC)
+- **Filter** by category (Premier Regional, Large Comp, WUDC, Round Robin)
 - **Filter** by timezone proximity (same, close, far)
 - **Filter** by team capacity range
 - **One-day only** toggle
